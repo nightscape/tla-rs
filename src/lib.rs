@@ -1,13 +1,13 @@
 pub mod ast;
 pub mod checker;
 pub mod config;
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(feature = "cli", not(target_arch = "wasm32")))]
 pub mod demo;
 pub mod diagnostic;
 pub mod eval;
 pub mod export;
 pub mod graph;
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(feature = "cli", not(target_arch = "wasm32")))]
 pub mod interactive;
 pub mod intern;
 pub mod level;
@@ -17,7 +17,7 @@ pub mod liveness;
 pub mod load;
 pub mod ltl;
 pub mod ltl_check;
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(feature = "cli", not(target_arch = "wasm32")))]
 pub mod mcp;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod modules;

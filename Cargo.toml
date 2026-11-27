@@ -21,10 +21,12 @@ doctest = false
 [[bin]]
 name = "tla"
 path = "src/main.rs"
+required-features = ["cli"]
 
 [[bin]]
 name = "tla-mcp"
 path = "src/bin/tla_mcp.rs"
+required-features = ["cli"]
 # Disabled to avoid duplicate-output warnings when the lib is built as both rlib and cdylib;
 # cargo test --release also failed to link tla-mcp under lto = "fat" with cdylib in the default crate-type.
 test = false
@@ -32,8 +34,10 @@ bench = false
 doctest = false
 
 [features]
-default = []
-wasm = ["wasm-bindgen", "serde"]
+# The terminal UI, the demo renderer and the MCP server, with the dependencies only they use.
+cli = ["dep:ratatui", "dep:crossterm", "dep:rmcp", "dep:schemars", "dep:tokio", "dep:toml", "dep:serde", "dep:libc"]
+default = ["cli"]
+wasm = ["dep:wasm-bindgen", "dep:serde"]
 profiling = []
 dhat = ["dep:dhat"]
 embed-wasm = ["dep:base64"]
@@ -65,16 +69,15 @@ stacker = "0.1.22"
 base64 = { version = "0.22", optional = true }
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-ratatui = { version = "0.30.0", default-features = false, features = ["crossterm"] }
-crossterm = { version = "0.29.0", default-features = false, features = ["events"] }
-rmcp = { version = "1.7.0", features = ["transport-io"] }
-schemars = "1.2.1"
-tokio = { version = "1.52.3", features = ["macros", "rt-multi-thread", "io-std", "signal"] }
-serde = { version = "1.0", features = ["derive"] }
-toml = "1.1.2"
+ratatui = { version = "0.30.0", default-features = false, features = ["crossterm"], optional = true }
+crossterm = { version = "0.29.0", default-features = false, features = ["events"], optional = true }
+rmcp = { version = "1.7.0", features = ["transport-io"], optional = true }
+schemars = { version = "1.2.1", optional = true }
+tokio = { version = "1.52.3", features = ["macros", "rt-multi-thread", "io-std", "signal"], optional = true }
+toml = { version = "1.1.2", optional = true }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-libc = "0.2.186"
+libc = { version = "0.2.186", optional = true }
 
 [dev-dependencies]
 criterion = "0.5"
